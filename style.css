@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+    background: #f4f6f8;
+    color: #333;
+}
+
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.screen {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    line-height: 1.6;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.progress-area {
+    margin-bottom: 30px;
+}
+
+#question-number {
+    text-align: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #555;
+    transition: width 0.3s;
+}
+
+#question-text {
+    margin-bottom: 30px;
+}
+
+#answer-area label {
+    display: block;
+    padding: 16px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#answer-area label:hover {
+    background: #f0f0f0;
+}
+
+#answer-area input {
+    margin-right: 10px;
+}
+
+.score-item {
+    margin: 15px 0;
+}
+
+.score-bar {
+    height: 15px;
+    background: #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.score-fill {
+    height: 100%;
+    background: #555;
+}
+
+.main-type {
+    text-align: center;
+    padding: 25px;
+    margin: 20px 0;
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.main-type h2 {
+    margin-bottom: 10px;
+}
+
+.top-type-detail {
+    padding: 25px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.top-type-detail:last-child {
+    border-bottom: none;
+}
+
+.top-type-detail h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.top-score {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
