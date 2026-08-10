@@ -1,145 +1,423 @@
-* {
-    box-sizing: border-box;
+/* =========================
+   心のゆとり原因タイプ診断
+   style.css
+========================= */
+
+/* ---------- 共通 ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, "Noto Sans JP", sans-serif;
-    background: #f4f6f8;
-    color: #333;
+body{
+
+    font-family:
+        "Noto Sans JP",
+        "Hiragino Kaku Gothic ProN",
+        Meiryo,
+        sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #e8f5f2,
+        #f8f4ec
+    );
+
+    color:#333;
+
+    line-height:1.7;
 }
 
-.container {
-    max-width: 700px;
-    margin: 50px auto;
-    padding: 20px;
+
+/* 非表示 */
+
+.hidden{
+
+    display:none !important;
+
 }
 
-.screen {
-    background: white;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+
+/* ---------- コンテナ ---------- */
+
+.container{
+
+    width:90%;
+    max-width:720px;
+
+    margin:40px auto;
+
+    background:#fff;
+
+    padding:35px 30px;
+
+    border-radius:20px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.08);
+
 }
 
-.hidden {
-    display: none;
+
+/* ---------- 画面 ---------- */
+
+.screen{
+
+    width:100%;
+
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 30px;
+
+/* ---------- タイトル ---------- */
+
+h1{
+
+    text-align:center;
+
+    color:#245c54;
+
+    font-size:30px;
+
+    margin-bottom:20px;
+
 }
 
-h2 {
-    line-height: 1.6;
+.lead{
+
+    text-align:center;
+
+    font-size:18px;
+
+    margin-bottom:15px;
+
 }
 
-button {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    margin-top: 30px;
-    border: none;
-    border-radius: 8px;
-    background: #333;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
+.time{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:35px;
+
 }
 
-button:hover {
-    opacity: 0.8;
+
+/* ---------- 質問 ---------- */
+
+#question-text{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    margin-bottom:30px;
+
+    color:#333;
+
 }
 
-.progress-area {
-    margin-bottom: 30px;
+
+/* ---------- 回答 ---------- */
+
+#answer-area{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
 }
 
-#question-number {
-    text-align: center;
+
+.answer{
+
+    display:block;
+
+    padding:18px;
+
+    border:2px solid #ddd;
+
+    border-radius:12px;
+
+    background:#fafafa;
+
+    cursor:pointer;
+
+    transition:.25s;
+
 }
 
-.progress-bar {
-    width: 100%;
-    height: 10px;
-    background: #ddd;
-    border-radius: 5px;
-    overflow: hidden;
+
+.answer:hover{
+
+    border-color:#4fa89c;
+
+    background:#f3fbf9;
+
 }
 
-#progress {
-    height: 100%;
-    width: 0%;
-    background: #555;
-    transition: width 0.3s;
+
+.answer input{
+
+    display:none;
+
 }
 
-#question-text {
-    margin-bottom: 30px;
+
+.answer span{
+
+    display:block;
+
+    font-size:16px;
+
 }
 
-#answer-area label {
-    display: block;
-    padding: 16px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    cursor: pointer;
+
+/* ラジオ選択時 */
+
+.answer:has(input:checked){
+
+    border-color:#2f8f83;
+
+    background:#e8f7f3;
+
 }
 
-#answer-area label:hover {
-    background: #f0f0f0;
+
+/* ---------- ボタン ---------- */
+
+.button-area{
+
+    margin-top:35px;
+
 }
 
-#answer-area input {
-    margin-right: 10px;
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:#2f8f83;
+
+    color:#fff;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
 }
 
-.score-item {
-    margin: 15px 0;
+
+button:hover{
+
+    background:#246d64;
+
 }
 
-.score-bar {
-    height: 15px;
-    background: #ddd;
-    border-radius: 8px;
-    overflow: hidden;
+
+#restart-btn{
+
+    background:#777;
+
 }
 
-.score-fill {
-    height: 100%;
-    background: #555;
+
+#restart-btn:hover{
+
+    background:#555;
+
 }
 
-.main-type {
-    text-align: center;
-    padding: 25px;
-    margin: 20px 0;
-    background: #f1f1f1;
-    border-radius: 10px;
+
+/* ---------- プログレス ---------- */
+
+.progress-area{
+
+    margin-bottom:30px;
+
 }
 
-.main-type h2 {
-    margin-bottom: 10px;
+
+#question-number{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:10px;
+
+    font-size:15px;
+
 }
 
-.top-type-detail {
-    padding: 25px 0;
-    border-bottom: 1px solid #ccc;
+
+.progress-bar{
+
+    width:100%;
+
+    height:10px;
+
+    background:#e6e6e6;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
 }
 
-.top-type-detail:last-child {
-    border-bottom: none;
+
+#progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:#2f8f83;
+
+    transition:width .3s;
+
 }
 
-.top-type-detail h1 {
-    font-size: 25px;
-    margin-bottom: 10px;
+
+/* ---------- 結果 ---------- */
+
+.result-card{
+
+    margin:30px 0;
+
+    padding:30px;
+
+    background:#f7fbfa;
+
+    border:1px solid #d8ebe7;
+
+    border-radius:18px;
+
 }
 
-.top-score {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 20px;
+
+.result-card h1{
+
+    color:#2f8f83;
+
+    font-size:30px;
+
+    margin:15px 0;
+
+}
+
+
+.result-card h2{
+
+    color:#245c54;
+
+    font-size:22px;
+
+}
+
+
+.result-card p{
+
+    font-size:16px;
+
+}
+
+
+#score-result{
+
+    margin-top:25px;
+
+}
+
+
+.score-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px 0;
+
+    border-bottom:1px solid #eee;
+
+}
+
+
+.score-item strong{
+
+    color:#2f8f83;
+
+    font-size:18px;
+
+}
+
+
+/* ---------- スマホ ---------- */
+
+@media(max-width:600px){
+
+    .container{
+
+        width:95%;
+
+        margin:20px auto;
+
+        padding:25px 18px;
+
+    }
+
+    h1{
+
+        font-size:24px;
+
+    }
+
+    #question-text{
+
+        font-size:19px;
+
+    }
+
+    .answer{
+
+        padding:15px;
+
+    }
+
+    .answer span{
+
+        font-size:15px;
+
+    }
+
+    button{
+
+        font-size:16px;
+
+        padding:14px;
+
+    }
+
+    .result-card{
+
+        padding:20px;
+
+    }
+
 }

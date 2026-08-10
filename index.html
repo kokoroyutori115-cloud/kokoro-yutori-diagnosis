@@ -1,99 +1,221 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>心のゆとり原因タイプ診断</title>
+
+
+    <title>
+        心のゆとり原因タイプ診断
+    </title>
+
+
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 
 <body>
 
-    <div class="container">
 
-        <!-- スタート画面 -->
-        <section id="start-screen" class="screen">
-            <h1>心のゆとり原因タイプ診断</h1>
-
-            <p>
-                あなたが心の余裕を失いやすい原因を診断します。
-            </p>
-
-            <p>
-                全20問・所要時間約3分
-            </p>
-
-            <button id="start-btn">診断を開始する</button>
-        </section>
+<div class="container">
 
 
-        <!-- 質問画面 -->
-        <section id="quiz-screen" class="screen hidden">
 
-            <div class="progress-area">
-                <p id="question-number">質問 1 / 40</p>
+    <!-- =========================
+         スタート画面
+    ========================== -->
 
-                <div class="progress-bar">
-                    <div id="progress"></div>
-                </div>
+    <section id="start-screen" class="screen">
+
+
+        <h1>
+            心のゆとり原因タイプ診断
+        </h1>
+
+
+        <p class="lead">
+
+            あなたが心のゆとりを失いやすい原因を診断します。
+
+        </p>
+
+
+        <p class="time">
+
+            全20問　約3分
+
+        </p>
+
+
+        <button id="start-btn">
+
+            診断を開始する
+
+        </button>
+
+
+    </section>
+
+
+
+
+
+    <!-- =========================
+         質問画面
+    ========================== -->
+
+    <section id="quiz-screen" class="screen hidden">
+
+
+
+        <!-- プログレス -->
+
+        <div class="progress-area">
+
+
+            <div id="question-number">
+
+                質問1 / 20
+
             </div>
 
-            <h2 id="question-text"></h2>
 
-            <div id="answer-area">
 
-                <label>
-                    <input type="radio" name="answer" value="0">
-                    まったく当てはまらない
-                </label>
+            <div class="progress-bar">
 
-                <label>
-                    <input type="radio" name="answer" value="1">
-                    あまり当てはまらない
-                </label>
-
-                <label>
-                    <input type="radio" name="answer" value="2">
-                    どちらともいえない
-                </label>
-
-                <label>
-                    <input type="radio" name="answer" value="3">
-                    やや当てはまる
-                </label>
-
-                <label>
-                    <input type="radio" name="answer" value="4">
-                    とても当てはまる
-                </label>
+                <div id="progress"></div>
 
             </div>
 
-            <button id="next-btn">次へ</button>
 
-        </section>
+        </div>
 
 
-        <!-- 結果画面 -->
-        <section id="result-screen" class="screen hidden">
 
-            <h1>診断結果</h1>
 
-            <div id="main-result"></div>
 
-            <h2>あなたのタイプ別スコア</h2>
+        <!-- 質問文 -->
 
-            <div id="score-result"></div>
+        <h2 id="question-text"></h2>
 
-            <button id="restart-btn">
-                もう一度診断する
+
+
+
+
+        <!-- 回答エリア -->
+        <!-- JavaScriptが自動生成 -->
+
+        <div id="answer-area"></div>
+
+
+
+
+
+        <!-- 次へボタン -->
+
+        <div class="button-area">
+
+
+            <button id="next-btn">
+
+                次へ
+
             </button>
 
-        </section>
 
-    </div>
+        </div>
 
-    <script src="script.js"></script>
+
+
+    </section>
+
+
+
+
+
+
+    <!-- =========================
+         結果画面
+    ========================== -->
+
+
+    <section id="result-screen" class="screen hidden">
+
+
+
+        <h1>
+
+            診断結果
+
+        </h1>
+
+
+
+
+        <!-- メイン結果 -->
+
+        <div id="main-result">
+
+        </div>
+
+
+
+
+
+        <h2>
+
+            タイプ別得点率
+
+        </h2>
+
+
+
+
+
+        <!-- 得点率 -->
+
+        <div id="score-result">
+
+        </div>
+
+
+
+
+
+
+        <div class="button-area">
+
+
+            <button id="restart-btn">
+
+                もう一度診断する
+
+            </button>
+
+
+        </div>
+
+
+
+
+    </section>
+
+
+
+</div>
+
+
+
+
+
+<script src="script.js"></script>
+
+
 
 </body>
+
 </html>
