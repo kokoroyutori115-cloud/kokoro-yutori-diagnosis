@@ -81,7 +81,6 @@ const resultData = {
 
 const questions = [
 
-const questions = [
 
 /* =========================
    Q1
